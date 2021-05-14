@@ -6,8 +6,9 @@
   "description": "",
   "main": "index.js",
   "scripts": {
+    "prestart": "npm install",
     "build": "npm build",
-    "start": "npm start"
+    "start": "index.js"
   },
   "keywords": [],
   "author": "",
