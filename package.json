@@ -6,8 +6,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "build": "npm start",
-    "start": "index.js"
+    "build": "npm build",
+    "start": "npm start"
   },
   "keywords": [],
   "author": "",
