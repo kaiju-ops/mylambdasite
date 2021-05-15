@@ -898,6 +898,7 @@ overflow:hidden;
   flex-wrap:wrap;
   justify-content: center;
   align-items: center;
+  flex-wrap: nowrap;
 }
 
 
@@ -1445,10 +1446,9 @@ h1{
 .section-3{
   display:flex;
   column-gap: 2em;
-  row-gap:2em;
   flex-wrap:wrap;
   place-content:start;
-  padding:0 2em;
+  padding:4em 2em 4em 2em;
   height:100%;
 }
 .card-wrapper{

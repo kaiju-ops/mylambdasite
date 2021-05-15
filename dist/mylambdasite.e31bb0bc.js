@@ -9992,6 +9992,13 @@ H.on('NAVIGATE_IN', function (_ref) {
   var to = _ref.to,
       trigger = _ref.trigger,
       location = _ref.location;
+  var mouse = {
+    x: 0,
+    y: 0
+  };
+  window.addEventListener('mousemove', function (ev) {
+    return mouse = getMousePos(ev);
+  });
 }); // Listen the `NAVIGATE_END` event
 // This event is sent everytime the `done()` method is called in the `in()` method of a transition
 
