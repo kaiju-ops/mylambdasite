@@ -5,6 +5,7 @@ import LocomotiveScroll from 'locomotive-scroll';
 import Highway from '@dogstudio/highway';
 import Fade from './js/fade';
 // // Import Renderers
+
 // import CustomRenderer from './js/custom-renderer.js';
 var tl = gsap.timeline();
 tl.from(".animate-this", { 
@@ -44,9 +45,6 @@ const H = new Highway.Core({
 // This event is sent everytime a `data-router-view` is added to the DOM Tree
 H.on('NAVIGATE_IN', ({ to, trigger, location }) => {
   
-  let mouse = {x: 0, y: 0};
-window.addEventListener('mousemove', (ev) => (mouse = getMousePos(ev)));
-
 });
 
 
@@ -54,15 +52,35 @@ window.addEventListener('mousemove', (ev) => (mouse = getMousePos(ev)));
 // This event is sent everytime the `done()` method is called in the `in()` method of a transition
 H.on('NAVIGATE_END', ({ to, from, trigger, location }) => {
 
+const getMousePos = e => {
+    return {
+        x: e.clientX,
+        y: e.clientY
+    };
+};
 
+let mouse = {x: 0, y: 0};
+window.addEventListener('mousemove', (ev) => (mouse = getMousePos(ev)));
 
-[...document.querySelectorAll('a')].forEach(link => {
+ [...document.querySelectorAll('a')].forEach(link => {
         link.addEventListener('mouseenter', () => cursor.enter());
         link.addEventListener('mouseleave', () => cursor.leave());
     });
 
+ // Check Anchor
+  if (location.anchor) {
+    // Get element
+    const el = document.querySelector(location.anchor);
+
+    if (el) {
+      // Scroll to element
+      window.scrollTo(el.offsetLeft, el.offsetTop);
+    }
+  }
+
 lscroll.update();
 lscroll.scrollTo(0, 0);
+
 
 
 });

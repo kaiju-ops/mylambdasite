@@ -41,8 +41,8 @@ supportsCssVars() || alert("Please view this demo in a modern browser that suppo
 
 
              <div class="img-wrapper">
-               <div class="edge-overlay">
-                <img data-scroll="" data-scroll-speed="3" class="edge-img" src="/edge-logo-lg.bc2c1cc5.png">
+               <div class="edge-overlay animate-this">
+                <img data-scroll="" data-scroll-speed="2" data-scroll-position="top" class="edge-img" src="/edge-logo-lg.bc2c1cc5.png">
               <!--       <div data-scroll data-scroll-speed="3" class = "pulse anim1">
                     <span class="before"></span>
                     <span class="after"></span>
@@ -338,14 +338,9 @@ supportsCssVars() || alert("Please view this demo in a modern browser that suppo
                                       </div>
                                       <p data-scroll="" data-scroll-speed="1">Little showcase of the UI surfaces that this type of expeirence would use. The surfaces are based off of edges design lanaguage & transient ui system.</p>
                                        <div class="img-wrapper">
-                                          <img data-scroll="" data-scroll-speed="1" class="content__body-graphic-2a" src="/pptui.e45452b7.png">
+                                          <img data-scroll="" data-scroll-speed="1" class="images" src="/pptui.e45452b7.png">
                                       </div>
                                     </div>
-                                    <div class="cell--1-3">
-                                        <div class="img-wrapper">
-                                     <img data-scroll="" data-scroll-speed="2" class="content__body-graphic-2b" src="/pptsurfaces.6caa16f0.png">
-                                </div>
-                              </div>
                             </div>
 
 
@@ -656,24 +651,19 @@ supportsCssVars() || alert("Please view this demo in a modern browser that suppo
  
                                     </div>
                                      <div class="content__body-para cell--1-3">
-                           <p>
-                          OOUI, Context menus + Accelerator cards
-                          </p>
-                          <p>
-                           <strong>Accelerator Card Framework</strong>
-                          </p>
-                        </div>
-                        <div class="cell--1-3">
-                          <div class="img-wrapper">
-                                  <img class="content__body-graphic-1" src="/AcceleratorFramework.0492bae9.png">
+                                      <p>
+                                        OOUI, Context menus + Accelerator cards
+                                      </p>
+                                      <p>
+                                        <strong>Accelerator Card Framework</strong>
+                                      </p>
+                                    </div>
+                                    <div class="cell--1-3">
+                                      <div class="img-wrapper">
+                                        <img class="content__body-graphic-1" src="/AcceleratorFramework.0492bae9.png">
                                      </div>
-                                   </div>  
-
-
-
-
-
-                      </div>
+                                   </div>
+                                 </div>
 <!--                 <div class = "content__body">
                   <h1 data-scroll data-scroll-repeat="true" class="content__body-para cell--1-3 custom-title">
 
@@ -869,6 +859,14 @@ supportsCssVars() || alert("Please view this demo in a modern browser that suppo
   
   <!-- Custom JavaScript for this theme -->
   <script src="/mylambdasite.e31bb0bc.js"></script>
+  <script>var tl = gsap.timeline();
+tl.from(".edge-overlay", {
+  duration: 2.5,
+  y: 90,
+  opacity: 0,
+  ease: "elastic.out(1, 0.3)",
+  delay: 0.1
+});</script>
 
   </body>
 </html>

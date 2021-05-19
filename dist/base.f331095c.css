@@ -1390,6 +1390,13 @@ h1{
   height:225px;
 }
 
+.main-logo{
+  width: 100px;
+  height: 100vh;
+  display: flex;
+}
+
+
 }
 
 @media screen and (max-width: 767px){

@@ -9840,13 +9840,6 @@ var Fade = /*#__PURE__*/function (_Highway$Transition) {
         stagger: 0.4,
         ease: "power2.out",
         delay: 0.3
-      });
-      tl.from(".edge-overlay", {
-        duration: 2.5,
-        y: 90,
-        opacity: 0,
-        ease: "elastic.out(1, 0.3)",
-        delay: 0.1
       }); // gsap.from('.content' ,{y:50 , duration:1.5, stagger:0.5, delay: '0.2', ease: "elastic.out(0.5, 0.3)"});
       // gsap.from('.anim2' ,{opacity:0, scale:0, duration:1, ease: "elastic.out(1, 0.5)"});
       // gsap.from(".edge-overlay", {scale:1.125, opacity:0, duration:2, repeat:-1, yoyo:true, delay:'0.3'})
@@ -9992,13 +9985,6 @@ H.on('NAVIGATE_IN', function (_ref) {
   var to = _ref.to,
       trigger = _ref.trigger,
       location = _ref.location;
-  var mouse = {
-    x: 0,
-    y: 0
-  };
-  window.addEventListener('mousemove', function (ev) {
-    return mouse = getMousePos(ev);
-  });
 }); // Listen the `NAVIGATE_END` event
 // This event is sent everytime the `done()` method is called in the `in()` method of a transition
 
@@ -10008,6 +9994,21 @@ H.on('NAVIGATE_END', function (_ref2) {
       trigger = _ref2.trigger,
       location = _ref2.location;
 
+  var getMousePos = function getMousePos(e) {
+    return {
+      x: e.clientX,
+      y: e.clientY
+    };
+  };
+
+  var mouse = {
+    x: 0,
+    y: 0
+  };
+  window.addEventListener('mousemove', function (ev) {
+    return mouse = getMousePos(ev);
+  });
+
   _toConsumableArray(document.querySelectorAll('a')).forEach(function (link) {
     link.addEventListener('mouseenter', function () {
       return cursor.enter();
@@ -10015,7 +10016,18 @@ H.on('NAVIGATE_END', function (_ref2) {
     link.addEventListener('mouseleave', function () {
       return cursor.leave();
     });
-  });
+  }); // Check Anchor
+
+
+  if (location.anchor) {
+    // Get element
+    var el = document.querySelector(location.anchor);
+
+    if (el) {
+      // Scroll to element
+      window.scrollTo(el.offsetLeft, el.offsetTop);
+    }
+  }
 
   lscroll.update();
   lscroll.scrollTo(0, 0);
@@ -10067,7 +10079,7 @@ var parent = module.bundle.parent;
 if ((!parent || !parent.isParcelRequire) && typeof WebSocket !== 'undefined') {
   var hostname = "" || location.hostname;
   var protocol = location.protocol === 'https:' ? 'wss' : 'ws';
-  var ws = new WebSocket(protocol + '://' + hostname + ':' + "59102" + '/');
+  var ws = new WebSocket(protocol + '://' + hostname + ':' + "59555" + '/');
 
   ws.onmessage = function (event) {
     checkedAssets = {};

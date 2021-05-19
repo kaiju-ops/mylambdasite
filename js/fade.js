@@ -34,13 +34,7 @@ class Fade extends Highway.Transition {
       ease:"power2.out",
       delay:0.3,
     });
-     tl.from(".edge-overlay", { 
-      duration:2.5, 
-      y: 90, 
-      opacity: 0, 
-      ease: "elastic.out(1, 0.3)",
-      delay:0.1
-    });
+
  
   
   
@@ -56,6 +50,8 @@ class Fade extends Highway.Transition {
 
   
   out({ from, done }) {
+
+    
   
   new TimelineMax({onComplete:done})
   .to(from,1,{opacity:0})
