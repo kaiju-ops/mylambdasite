@@ -600,7 +600,7 @@ cite {
   align-content: center;
   padding: 0 4rem;
   height: 100%;
-  font-size: 5vmin;
+  font-size: 3.25vmin;
   font-weight: 300;
   text-transform: uppercase;
   font-family: "pangramblack";
@@ -1188,6 +1188,9 @@ overflow:hidden;
   grid-template-rows: repeat(6,min-content);
 }
 
+.hero-span{
+  font-family: 'pangramextralight';
+}
 /*.content__img {
   will-change: transform;
   position: relative;
