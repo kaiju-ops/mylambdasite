@@ -1169,6 +1169,7 @@ overflow:hidden;
 .content__footer {
   padding: 3rem 4rem 3.5rem;
   background: var(--color-footer-bg);
+  font-family: 'pangramblack';
 }
 
 .content--bg {
