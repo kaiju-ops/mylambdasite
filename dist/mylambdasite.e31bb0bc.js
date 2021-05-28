@@ -10001,18 +10001,7 @@ H.on('NAVIGATE_END', function (_ref2) {
     link.addEventListener('mouseleave', function () {
       return cursor.leave();
     });
-  }); // Check Anchor
-
-
-  if (location.anchor) {
-    // Get element
-    var el = document.querySelector(location.anchor);
-
-    if (el) {
-      // Scroll to element
-      window.scrollTo(el.offsetLeft, el.offsetTop);
-    }
-  }
+  });
 
   lscroll.update();
   lscroll.scrollTo(0, 0);
@@ -10064,7 +10053,7 @@ var parent = module.bundle.parent;
 if ((!parent || !parent.isParcelRequire) && typeof WebSocket !== 'undefined') {
   var hostname = "" || location.hostname;
   var protocol = location.protocol === 'https:' ? 'wss' : 'ws';
-  var ws = new WebSocket(protocol + '://' + hostname + ':' + "49336" + '/');
+  var ws = new WebSocket(protocol + '://' + hostname + ':' + "57503" + '/');
 
   ws.onmessage = function (event) {
     checkedAssets = {};

@@ -54,28 +54,13 @@ H.on('NAVIGATE_IN', ({ to, trigger, location }) => {
 H.on('NAVIGATE_END', ({ to, from, trigger, location }) => {
 
 
-
-
  [...document.querySelectorAll('a')].forEach(link => {
         link.addEventListener('mouseenter', () => cursor.enter());
         link.addEventListener('mouseleave', () => cursor.leave());
     });
 
- // Check Anchor
-  if (location.anchor) {
-    // Get element
-    const el = document.querySelector(location.anchor);
-
-    if (el) {
-      // Scroll to element
-      window.scrollTo(el.offsetLeft, el.offsetTop);
-    }
-  }
-
 lscroll.update();
 lscroll.scrollTo(0, 0);
-
-
 
 });
 
