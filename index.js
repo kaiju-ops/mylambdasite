@@ -44,6 +44,7 @@ const H = new Highway.Core({
 // Listen the `NAVIGATE_IN` event
 // This event is sent everytime a `data-router-view` is added to the DOM Tree
 H.on('NAVIGATE_IN', ({ to, trigger, location }) => {
+
   
 });
 
@@ -52,15 +53,8 @@ H.on('NAVIGATE_IN', ({ to, trigger, location }) => {
 // This event is sent everytime the `done()` method is called in the `in()` method of a transition
 H.on('NAVIGATE_END', ({ to, from, trigger, location }) => {
 
-const getMousePos = e => {
-    return {
-        x: e.clientX,
-        y: e.clientY
-    };
-};
 
-let mouse = {x: 0, y: 0};
-window.addEventListener('mousemove', (ev) => (mouse = getMousePos(ev)));
+
 
  [...document.querySelectorAll('a')].forEach(link => {
         link.addEventListener('mouseenter', () => cursor.enter());

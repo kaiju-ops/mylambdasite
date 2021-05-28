@@ -16,7 +16,7 @@ class Fade extends Highway.Transition {
     // Remove Old View
     from.remove();
 
-    new TimelineMax({onComplete:done}).to(from,0.5,{opacity:0})
+    new TimelineMax({onComplete:done}).to(from,1,{opacity:0})
     .fromTo(to, 1,{opacity:0},{opacity:1})
 
     var tl = gsap.timeline();
@@ -50,7 +50,6 @@ class Fade extends Highway.Transition {
 
   
   out({ from, done }) {
-
     
   
   new TimelineMax({onComplete:done})

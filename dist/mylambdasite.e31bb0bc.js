@@ -9817,7 +9817,7 @@ var Fade = /*#__PURE__*/function (_Highway$Transition) {
       from.remove();
       new _gsap.TimelineMax({
         onComplete: done
-      }).to(from, 0.5, {
+      }).to(from, 1, {
         opacity: 0
       }).fromTo(to, 1, {
         opacity: 0
@@ -9994,21 +9994,6 @@ H.on('NAVIGATE_END', function (_ref2) {
       trigger = _ref2.trigger,
       location = _ref2.location;
 
-  var getMousePos = function getMousePos(e) {
-    return {
-      x: e.clientX,
-      y: e.clientY
-    };
-  };
-
-  var mouse = {
-    x: 0,
-    y: 0
-  };
-  window.addEventListener('mousemove', function (ev) {
-    return mouse = getMousePos(ev);
-  });
-
   _toConsumableArray(document.querySelectorAll('a')).forEach(function (link) {
     link.addEventListener('mouseenter', function () {
       return cursor.enter();
@@ -10079,7 +10064,7 @@ var parent = module.bundle.parent;
 if ((!parent || !parent.isParcelRequire) && typeof WebSocket !== 'undefined') {
   var hostname = "" || location.hostname;
   var protocol = location.protocol === 'https:' ? 'wss' : 'ws';
-  var ws = new WebSocket(protocol + '://' + hostname + ':' + "53245" + '/');
+  var ws = new WebSocket(protocol + '://' + hostname + ':' + "49336" + '/');
 
   ws.onmessage = function (event) {
     checkedAssets = {};
