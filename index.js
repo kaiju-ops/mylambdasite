@@ -1,5 +1,5 @@
 import {map, preloadImages, preloadFonts} from './js/utils';
-import Cursor from './js/cursor';
+// import Cursor from './js/cursor';
 import { gsap } from "gsap";
 import LocomotiveScroll from 'locomotive-scroll';
 import Highway from '@dogstudio/highway';
@@ -17,8 +17,8 @@ tl.from(".animate-this", {
       delay:0.3,
     });
 
-  // Initialize custom cursor
-const cursor = new Cursor(document.querySelector('.cursor'));
+//   // Initialize custom cursor
+// const cursor = new Cursor(document.querySelector('.cursor'));
 
 
 // all images
@@ -54,10 +54,11 @@ H.on('NAVIGATE_IN', ({ to, trigger, location }) => {
 H.on('NAVIGATE_END', ({ to, from, trigger, location }) => {
 
 
- [...document.querySelectorAll('a')].forEach(link => {
-        link.addEventListener('mouseenter', () => cursor.enter());
-        link.addEventListener('mouseleave', () => cursor.leave());
-    });
+
+ // [...document.querySelectorAll('a')].forEach(link => {
+ //        link.addEventListener('mouseenter', () => cursor.enter());
+ //        link.addEventListener('mouseleave', () => cursor.leave());
+ //    });
 
 lscroll.update();
 lscroll.scrollTo(0, 0);
@@ -72,10 +73,10 @@ Promise.all([preloadImages(), preloadFonts('api4rrx')]).then(() => {
     // keep track of the previous and current scroll values
     let scroll = {cache: 0, current: 0};
 
-    [...document.querySelectorAll('a')].forEach(link => {
-        link.addEventListener('mouseenter', () => cursor.enter());
-        link.addEventListener('mouseleave', () => cursor.leave());
-    });
+    // [...document.querySelectorAll('a')].forEach(link => {
+    //     link.addEventListener('mouseenter', () => cursor.enter());
+    //     link.addEventListener('mouseleave', () => cursor.leave());
+    // });
 
 
 });

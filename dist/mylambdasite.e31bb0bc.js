@@ -6166,128 +6166,7 @@ TweenMaxWithCSS = gsapWithCSS.core.Tween;
 
 exports.TweenMax = TweenMaxWithCSS;
 exports.default = exports.gsap = gsapWithCSS;
-},{"./gsap-core.js":"node_modules/gsap/gsap-core.js","./CSSPlugin.js":"node_modules/gsap/CSSPlugin.js"}],"js/cursor.js":[function(require,module,exports) {
-"use strict";
-
-Object.defineProperty(exports, "__esModule", {
-  value: true
-});
-exports.default = void 0;
-
-var _gsap = require("gsap");
-
-function _classCallCheck(instance, Constructor) { if (!(instance instanceof Constructor)) { throw new TypeError("Cannot call a class as a function"); } }
-
-function _defineProperties(target, props) { for (var i = 0; i < props.length; i++) { var descriptor = props[i]; descriptor.enumerable = descriptor.enumerable || false; descriptor.configurable = true; if ("value" in descriptor) descriptor.writable = true; Object.defineProperty(target, descriptor.key, descriptor); } }
-
-function _createClass(Constructor, protoProps, staticProps) { if (protoProps) _defineProperties(Constructor.prototype, protoProps); if (staticProps) _defineProperties(Constructor, staticProps); return Constructor; }
-
-var getMousePos = function getMousePos(e) {
-  return {
-    x: e.clientX,
-    y: e.clientY
-  };
-}; // Linear interpolation
-
-
-var lerp = function lerp(a, b, n) {
-  return (1 - n) * a + n * b;
-}; //Grab mouse position and set it to mouse state
-
-
-var mouse = {
-  x: 0,
-  y: 0
-};
-window.addEventListener('mousemove', function (ev) {
-  return mouse = getMousePos(ev);
-});
-
-var Cursor = /*#__PURE__*/function () {
-  function Cursor(el) {
-    var _this = this;
-
-    _classCallCheck(this, Cursor);
-
-    this.DOM = {
-      el: el
-    };
-    this.DOM.el.style.opacity = 0;
-    this.bounds = this.DOM.el.getBoundingClientRect();
-    this.renderedStyles = {
-      tx: {
-        previous: 0,
-        current: 0,
-        amt: 0.2
-      },
-      ty: {
-        previous: 0,
-        current: 0,
-        amt: 0.2
-      },
-      scale: {
-        previous: 1,
-        current: 1,
-        amt: 0.15
-      } //opacity: {previous: 1, current: 1, amt: 0.1}
-
-    };
-
-    this.onMouseMoveEv = function () {
-      _this.renderedStyles.tx.previous = _this.renderedStyles.tx.current = mouse.x - _this.bounds.width / 2;
-      _this.renderedStyles.ty.previous = _this.renderedStyles.ty.previous = mouse.y - _this.bounds.height / 2;
-
-      _gsap.gsap.to(_this.DOM.el, {
-        stagger: 0.5,
-        duration: 0.9,
-        ease: 'Power3.easeOut',
-        opacity: 1
-      });
-
-      requestAnimationFrame(function () {
-        return _this.render();
-      });
-      window.removeEventListener('mousemove', _this.onMouseMoveEv);
-    };
-
-    window.addEventListener('mousemove', this.onMouseMoveEv);
-  }
-
-  _createClass(Cursor, [{
-    key: "enter",
-    value: function enter() {
-      this.renderedStyles['scale'].current = 4.5; //this.renderedStyles['opacity'].current = 0.5;
-    }
-  }, {
-    key: "leave",
-    value: function leave() {
-      this.renderedStyles['scale'].current = 1; //this.renderedStyles['opacity'].current = 1;
-    }
-  }, {
-    key: "render",
-    value: function render() {
-      var _this2 = this;
-
-      this.renderedStyles['tx'].current = mouse.x - this.bounds.width / 2;
-      this.renderedStyles['ty'].current = mouse.y - this.bounds.height / 2;
-
-      for (var key in this.renderedStyles) {
-        this.renderedStyles[key].previous = lerp(this.renderedStyles[key].previous, this.renderedStyles[key].current, this.renderedStyles[key].amt);
-      }
-
-      this.DOM.el.style.transform = "translateX(".concat(this.renderedStyles['tx'].previous, "px) translateY(").concat(this.renderedStyles['ty'].previous, "px) scale(").concat(this.renderedStyles['scale'].previous, ")"); //this.DOM.el.style.opacity = this.renderedStyles['opacity'].previous;
-
-      requestAnimationFrame(function () {
-        return _this2.render();
-      });
-    }
-  }]);
-
-  return Cursor;
-}();
-
-exports.default = Cursor;
-},{"gsap":"node_modules/gsap/index.js"}],"node_modules/locomotive-scroll/dist/locomotive-scroll.esm.js":[function(require,module,exports) {
+},{"./gsap-core.js":"node_modules/gsap/gsap-core.js","./CSSPlugin.js":"node_modules/gsap/CSSPlugin.js"}],"node_modules/locomotive-scroll/dist/locomotive-scroll.esm.js":[function(require,module,exports) {
 var global = arguments[3];
 "use strict";
 
@@ -9921,8 +9800,6 @@ exports.default = _default;
 
 var _utils = require("./js/utils");
 
-var _cursor = _interopRequireDefault(require("./js/cursor"));
-
 var _gsap = require("gsap");
 
 var _locomotiveScroll = _interopRequireDefault(require("locomotive-scroll"));
@@ -9956,9 +9833,9 @@ tl.from(".animate-this", {
   stagger: 0.4,
   ease: "power2.out",
   delay: 0.3
-}); // Initialize custom cursor
-
-var cursor = new _cursor.default(document.querySelector('.cursor')); // all images
+}); //   // Initialize custom cursor
+// const cursor = new Cursor(document.querySelector('.cursor'));
+// all images
 
 var images = _toConsumableArray(document.querySelectorAll('.content__img, images')); // initialize Locomotive Scroll
 
@@ -9993,16 +9870,10 @@ H.on('NAVIGATE_END', function (_ref2) {
       from = _ref2.from,
       trigger = _ref2.trigger,
       location = _ref2.location;
-
-  _toConsumableArray(document.querySelectorAll('a')).forEach(function (link) {
-    link.addEventListener('mouseenter', function () {
-      return cursor.enter();
-    });
-    link.addEventListener('mouseleave', function () {
-      return cursor.leave();
-    });
-  });
-
+  // [...document.querySelectorAll('a')].forEach(link => {
+  //        link.addEventListener('mouseenter', () => cursor.enter());
+  //        link.addEventListener('mouseleave', () => cursor.leave());
+  //    });
   lscroll.update();
   lscroll.scrollTo(0, 0);
 }); // Preload images and fonts
@@ -10014,18 +9885,12 @@ Promise.all([(0, _utils.preloadImages)(), (0, _utils.preloadFonts)('api4rrx')]).
   var scroll = {
     cache: 0,
     current: 0
-  };
-
-  _toConsumableArray(document.querySelectorAll('a')).forEach(function (link) {
-    link.addEventListener('mouseenter', function () {
-      return cursor.enter();
-    });
-    link.addEventListener('mouseleave', function () {
-      return cursor.leave();
-    });
-  });
+  }; // [...document.querySelectorAll('a')].forEach(link => {
+  //     link.addEventListener('mouseenter', () => cursor.enter());
+  //     link.addEventListener('mouseleave', () => cursor.leave());
+  // });
 });
-},{"./js/utils":"js/utils.js","./js/cursor":"js/cursor.js","gsap":"node_modules/gsap/index.js","locomotive-scroll":"node_modules/locomotive-scroll/dist/locomotive-scroll.esm.js","@dogstudio/highway":"node_modules/@dogstudio/highway/build/highway.module.js","./js/fade":"js/fade.js"}],"../../../../../usr/local/lib/node_modules/parcel-bundler/src/builtins/hmr-runtime.js":[function(require,module,exports) {
+},{"./js/utils":"js/utils.js","gsap":"node_modules/gsap/index.js","locomotive-scroll":"node_modules/locomotive-scroll/dist/locomotive-scroll.esm.js","@dogstudio/highway":"node_modules/@dogstudio/highway/build/highway.module.js","./js/fade":"js/fade.js"}],"../../../../../usr/local/lib/node_modules/parcel-bundler/src/builtins/hmr-runtime.js":[function(require,module,exports) {
 var global = arguments[3];
 var OVERLAY_ID = '__parcel__error__overlay__';
 var OldModule = module.bundle.Module;
