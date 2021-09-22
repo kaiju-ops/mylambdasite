@@ -9644,9 +9644,9 @@ var _highway = _interopRequireDefault(require("@dogstudio/highway"));
 
 var _gsap = _interopRequireWildcard(require("gsap"));
 
-function _getRequireWildcardCache() { if (typeof WeakMap !== "function") return null; var cache = new WeakMap(); _getRequireWildcardCache = function () { return cache; }; return cache; }
+function _getRequireWildcardCache(nodeInterop) { if (typeof WeakMap !== "function") return null; var cacheBabelInterop = new WeakMap(); var cacheNodeInterop = new WeakMap(); return (_getRequireWildcardCache = function (nodeInterop) { return nodeInterop ? cacheNodeInterop : cacheBabelInterop; })(nodeInterop); }
 
-function _interopRequireWildcard(obj) { if (obj && obj.__esModule) { return obj; } if (obj === null || typeof obj !== "object" && typeof obj !== "function") { return { default: obj }; } var cache = _getRequireWildcardCache(); if (cache && cache.has(obj)) { return cache.get(obj); } var newObj = {}; var hasPropertyDescriptor = Object.defineProperty && Object.getOwnPropertyDescriptor; for (var key in obj) { if (Object.prototype.hasOwnProperty.call(obj, key)) { var desc = hasPropertyDescriptor ? Object.getOwnPropertyDescriptor(obj, key) : null; if (desc && (desc.get || desc.set)) { Object.defineProperty(newObj, key, desc); } else { newObj[key] = obj[key]; } } } newObj.default = obj; if (cache) { cache.set(obj, newObj); } return newObj; }
+function _interopRequireWildcard(obj, nodeInterop) { if (!nodeInterop && obj && obj.__esModule) { return obj; } if (obj === null || typeof obj !== "object" && typeof obj !== "function") { return { default: obj }; } var cache = _getRequireWildcardCache(nodeInterop); if (cache && cache.has(obj)) { return cache.get(obj); } var newObj = {}; var hasPropertyDescriptor = Object.defineProperty && Object.getOwnPropertyDescriptor; for (var key in obj) { if (key !== "default" && Object.prototype.hasOwnProperty.call(obj, key)) { var desc = hasPropertyDescriptor ? Object.getOwnPropertyDescriptor(obj, key) : null; if (desc && (desc.get || desc.set)) { Object.defineProperty(newObj, key, desc); } else { newObj[key] = obj[key]; } } } newObj.default = obj; if (cache) { cache.set(obj, newObj); } return newObj; }
 
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
 
@@ -9706,17 +9706,19 @@ var Fade = /*#__PURE__*/function (_Highway$Transition) {
 
       var tl = _gsap.gsap.timeline();
 
-      tl.from(".nav, .nav-bar, ul", {
+      tl.from(".logo", {
         duration: 2,
+        y: 30,
         opacity: 0,
-        stagger: 0.4,
-        ease: "expo.inOut"
+        stagger: 0.5,
+        ease: "power2.out",
+        delay: 0.3
       });
       tl.from(".animate-this", {
         duration: 1,
         y: 30,
         opacity: 0,
-        stagger: 0.4,
+        stagger: 0.9,
         ease: "power2.out",
         delay: 0.3
       }); // gsap.from('.content' ,{y:50 , duration:1.5, stagger:0.5, delay: '0.2', ease: "elastic.out(0.5, 0.3)"});
@@ -9816,7 +9818,7 @@ function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread n
 
 function _unsupportedIterableToArray(o, minLen) { if (!o) return; if (typeof o === "string") return _arrayLikeToArray(o, minLen); var n = Object.prototype.toString.call(o).slice(8, -1); if (n === "Object" && o.constructor) n = o.constructor.name; if (n === "Map" || n === "Set") return Array.from(o); if (n === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)) return _arrayLikeToArray(o, minLen); }
 
-function _iterableToArray(iter) { if (typeof Symbol !== "undefined" && Symbol.iterator in Object(iter)) return Array.from(iter); }
+function _iterableToArray(iter) { if (typeof Symbol !== "undefined" && iter[Symbol.iterator] != null || iter["@@iterator"] != null) return Array.from(iter); }
 
 function _arrayWithoutHoles(arr) { if (Array.isArray(arr)) return _arrayLikeToArray(arr); }
 
@@ -9830,7 +9832,7 @@ tl.from(".animate-this", {
   duration: 1,
   y: 30,
   opacity: 0,
-  stagger: 0.4,
+  stagger: 0.5,
   ease: "power2.out",
   delay: 0.3
 }); //   // Initialize custom cursor
@@ -9848,7 +9850,8 @@ var lscroll = new _locomotiveScroll.default({
   },
   tablet: {
     smooth: true
-  }
+  },
+  reloadOnContextChange: true
 }); // Call Highway.Core once.
 
 var H = new _highway.default.Core({
@@ -9870,10 +9873,6 @@ H.on('NAVIGATE_END', function (_ref2) {
       from = _ref2.from,
       trigger = _ref2.trigger,
       location = _ref2.location;
-  // [...document.querySelectorAll('a')].forEach(link => {
-  //        link.addEventListener('mouseenter', () => cursor.enter());
-  //        link.addEventListener('mouseleave', () => cursor.leave());
-  //    });
   lscroll.update();
   lscroll.scrollTo(0, 0);
 }); // Preload images and fonts
@@ -9918,7 +9917,7 @@ var parent = module.bundle.parent;
 if ((!parent || !parent.isParcelRequire) && typeof WebSocket !== 'undefined') {
   var hostname = "" || location.hostname;
   var protocol = location.protocol === 'https:' ? 'wss' : 'ws';
-  var ws = new WebSocket(protocol + '://' + hostname + ':' + "49280" + '/');
+  var ws = new WebSocket(protocol + '://' + hostname + ':' + "54844" + '/');
 
   ws.onmessage = function (event) {
     checkedAssets = {};

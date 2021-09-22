@@ -13,6 +13,7 @@ class Fade extends Highway.Transition {
     // Reset Scroll
     window.scrollTo(0, 0);
 
+
     // Remove Old View
     from.remove();
 
@@ -20,17 +21,19 @@ class Fade extends Highway.Transition {
     .fromTo(to, 1,{opacity:0},{opacity:1})
 
     var tl = gsap.timeline();
-     tl.from(".nav, .nav-bar, ul", { 
+     tl.from(".logo", { 
       duration:2, 
+      y: 30, 
       opacity: 0,
-      stagger:0.4,
-      ease:"expo.inOut",
+      stagger:0.5,
+      ease:"power2.out",
+      delay:0.3,
     });
     tl.from(".animate-this", { 
       duration:1, 
       y: 30, 
       opacity: 0,
-      stagger:0.4,
+      stagger:0.9,
       ease:"power2.out",
       delay:0.3,
     });

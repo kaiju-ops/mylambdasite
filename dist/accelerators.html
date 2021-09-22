@@ -25,37 +25,63 @@ supportsCssVars() || alert("Please view this demo in a modern browser that suppo
 <body class="loading">
 
 
-   
+  
 
-<div data-scroll-container="">
+
+
 
   <main data-router-wrapper="">
 
     <article data-router-view="accelerators">
 
-      <header id="header">
+      <div id="scroll-container" data-scroll-container="">
+
+      <header class="header-sticky" data-scroll="" data-scroll-sticky="true" data-scroll-target="#scroll-container">
+        <div class="header-wrapper">
         <div class="logo">
-          <a href="/index.html">
-            <span class="logo-span">
+                  <a href="/index.html">
+                    <span class="logo-span">
+              <strong>CHARLES</strong> DUVAL
+            </span>
+          </a>
+        </div>
+        <nav>
+          <ul class="nav__links">
+                <li><a href="/index.html">Close</a></li>
+              </ul>
+            </nav>
+           <!--  <a class ="cta" href="#"><button class ="contact">Contact</button></a> -->
+          </div>
+      </header>
 
-         <strong>
 
-           CD.
 
-         </strong> 
 
-        CHARLES DUVAL
-
-       </span>
-     </a>
-   </div>
-   <nav class="nav-bar">
-    <ul class="nav">
-      <li><a href="/index.html"><span><i class="fas fa-times-circle"></i></span>Close</a></li>
+     <!--  <header data-scroll data-scroll-sticky id ="header">
+        <div data-scroll data-scroll-sticky data-scroll-target="body" class = "header-wrapper">
+           <div class="logo">
+                  <a href="index.html">
+                    <span class="logo-span">
+              <strong>
+                CD.
+              </strong> 
+              CHARLES DUVAL
+            </span>
+          </a>
+        </div>
+     <nav class ="nav-bar">
+      <ul class = "nav">
+      <li><a href="index.html">
+        <span>
+          <i class="fas fa-times-circle"></i></span>Close
+        </a></li>
     </ul>
   </nav>
-</header>
-        
+
+        </div>
+      </header> -->
+
+
 
       <section class="content animate-this">
 
@@ -85,7 +111,7 @@ supportsCssVars() || alert("Please view this demo in a modern browser that suppo
 
           </div>
 
-          <div class="content__breakout">
+          <div id="about" class="content__breakout">
             <div class="section-0-title">
               <h2 data-scroll="" data-scroll-speed="1" data-scroll-position="top" class="content__title">
               <span class="anim-block">Accelerators</span>
@@ -96,10 +122,10 @@ supportsCssVars() || alert("Please view this demo in a modern browser that suppo
 
         <div class="content__breakout">
 
-          <div data-scroll="" data-scroll-speed="-1" data-scroll-direction="horizontal" class="section-0">
+          <div class="section-0">
 
             <div class="section-item">
-              <p><strong>My Role:</strong> UI Design, Motion UX, Product Design </p>
+              <p><strong>Skills:</strong> UI Design, Motion UX, Product Design </p>
             </div>
              <div class="section-item">
               <p><strong>The Crew:</strong> Erica Chesier, Selena Xu, Cody Sorgenfrey </p>
@@ -114,24 +140,52 @@ supportsCssVars() || alert("Please view this demo in a modern browser that suppo
           </div>
 
         </div>
+        <div class="content__body pd-tp-lg">
+          <h1 class="content__body-para cell--1-3">
+            Overview
+
+            </h1>
+      
+                <div class="content__body-para cell--1-3">
+                    <h2>My Role</h2>  
+                     <p>I played a strong hybrid ux designer role during this entire 2-2.5 month incubation sprint were I had the opportunity to showcase critial research & development skills, along with end to end production design to help manifest our experiemental concepts to leadership. During this project I worked alongside my team to produce shippable design frameworks that live in the edge design ecosystem. We helped push Microsoft Edges direction in expanding current toolkits that are in the browser todau and how they can evolve to better suit new customer needs. 
+                     </p>
+                  
 
 
-        <div class="content__breakout section-2">
+              </div>
+                <div class="content__body-para cell--1-3">
+                        <h2>My Process</h2>  
+                          <div class="img-wrapper">
+                          <img data-scroll="" data-scroll-class="scroll-anim" data-scroll-repeat="" data-scroll-speed="2" data-scroll-offset="130" class="content__body-graphic-2 custom-p" src="/designProcess.ac5aa221.svg">
+                          </div>
+                          </div>
+              <div class="content__body-para cell--1-3">
 
-            <div class="section-2-item">
+             
+                     <p>
+                       All of the motion explorations, end to end experiences, and frameworks that will be shown and discussed throughout this case study were designed by me. Unless noted otherwise. I hope that you get a good picture of the design journey. Will be adding more content here as I get time to. 
+                     </p>
+                  
+
+              </div>
+            </div>
+
+
+        <div class="content__breakout section-2" id="thinking">
+          <div data-scroll="" data-scroll-speed="1" data-scroll-direction="horizontal" class="section-2-item">
               <div class="img-wrapper">
                 <img class="content__body-graphic" src="/designthinking.f0ae36d7.svg">
               </div>
             </div>
-            <div class="section-2-item">
+            <div data-scroll="" data-scroll-speed="-1" data-scroll-direction="horizontal" class="section-2-item">
               <div class="img-wrapper">
                 <img class="content__body-graphic" src="/whatare.872677d5.svg">
               </div>
             </div>
         </div>
 
-<div class="content__body pd-tp-lg">
-
+  <div class="content__body pd-tp-lg">
   <h1 class="content__body-para cell--1-3">
 
           Accelerators In Edge
@@ -140,33 +194,32 @@ supportsCssVars() || alert("Please view this demo in a modern browser that suppo
           <div class="content__body-para cell--1-3">
 
                      <p>
-                       Here is a visual representation of the different types of browser UI accelerators and in which areas of the browser UI they operate. The highlighted areas are the zones we wanted to illuminate and make our focus.
+                       Here is a visual representation of the different types of browser UI accelerators and in which areas of the browser UI they operate. The highlighted areas are our focal points for research and development.
                      </p>
                   
 
               </div>
               <div class="content__body-para cell--1-3">
 
-                  <div class="img-wrapper">
-                        <img class="content__body-graphic-2c" src="/surfaceUi.4617dcef.svg">
+                  <div data-scroll="" data-scroll-speed="1" class="img-wrapper">
+                        <img class="content__body-graphic-2c" src="/surfaceui.8e406fc8.png">
                   </div>
-                  <ol style="list-style: square;" class="list">
-                    <li class="list-items">Tab Band - Add Organize & pin tabs</li>
-                    <li class="list-items">Address Bar - Navigation, extensions, & more menu</li>
-                    <li class="list-items">Favorites Bar - add, organize & quickly access favorites</li>
-                    <li class="list-items">Omnibox - In-line search suggestions & search history</li>
-                    <li class="list-items">Side Pane - In-Context / Multi-tasking for collections & quick search</li>
-                    <li class="list-items">Context Menu - In-Context actions & shortcuts</li>
+      <!--             <ol style="list-style: square;" class = "list">
+                    <li class = "list-items">Tab Band - Add Organize & pin tabs</li>
+                    <li class = "list-items">Address Bar - Navigation, extensions, & more menu</li>
+                    <li class = "list-items">Favorites Bar - add, organize & quickly access favorites</li>
+                    <li class = "list-items">Omnibox - In-line search suggestions & search history</li>
+                    <li class = "list-items">Side Pane - In-Context / Multi-tasking for collections & quick search</li>
+                    <li class = "list-items">Context Menu - In-Context actions & shortcuts</li>
                   </ol>
-
+ -->
                 </div>
                 <!--   <div data-scroll data-scroll-speed="0.7" 
                        data-scroll-delay="0.1" class = 
                        "img--wrapper content__body-image is-inview" 
                        style="background-image:url(img/Label_01.png)">
                      </div> -->
-
-                  </div>
+                   </div>
                   <!-- <div id="process" class = "content__breakout">
 
                           <div data-scroll data-scroll-delay="0.1" class = "section-3">
@@ -238,17 +291,19 @@ supportsCssVars() || alert("Please view this demo in a modern browser that suppo
                           </div>
                           </div>
                           </div>  -->
+                        <section class="feedback">
+                          <div class="content__body pd-tp-lg">
+                           <div class="content__body--para cell--1-3">
+                               <h1 class="scroll-title">
+                                Customer Feedback
+                                <span class="header-span">Pain points & Opportunities</span>
+                              </h1>
+                            </div>
+                          </div>
+
                           <div id="process" class="content__breakout">
                         
-                           <div class="section-3 pd-tp-lg">
-
-                             <div class="content__body--para cell--1-3">
-                               <h1 class="scroll-title">
-                        Accelerators Today
-                        <span class="header-span">Pain points & Opportunities</span>
-                        </h1>
-
-                          </div>
+                           <div class="section-3">
 
                           <div class="content__body--para cell--1-3">
 
@@ -259,7 +314,7 @@ supportsCssVars() || alert("Please view this demo in a modern browser that suppo
                            src = "img/designProcess.svg"/>
                           </div> -->
                           </div>
-                         <div data-scroll="" data-scroll-speed="1" class="card-wrapper">
+                         <div data-scroll="" class="card-wrapper">
                            <div class="card-icon-wrap">
                                         <img src="/Sharing.ff3bb4f1.svg">
                                     </div>
@@ -284,7 +339,7 @@ supportsCssVars() || alert("Please view this demo in a modern browser that suppo
                            </p>
                           </div>
                         </div>
-                        <div data-scroll="" data-scroll-speed="1.5" class="card-wrapper">
+                        <div data-scroll="" class="card-wrapper">
                            <div class="card-icon-wrap">
                                         <img src="/Interaction.5dbc4806.svg">
                                     </div>
@@ -305,7 +360,7 @@ supportsCssVars() || alert("Please view this demo in a modern browser that suppo
                            </p>
                           </div>
                         </div>
-                        <div data-scroll="" data-scroll-speed="1" class="card-wrapper">
+                        <div data-scroll="" class="card-wrapper">
                            <div class="card-icon-wrap">
                                         <img src="/Overload.247e70de.svg">
                                     </div>
@@ -325,7 +380,8 @@ supportsCssVars() || alert("Please view this demo in a modern browser that suppo
                           </div>
                         </div>
                           </div>
-                          </div>
+                          </div><!-- End Process -->
+                        </section>
 
                   <div class="content__body">
                     <div class="content__body-para cell--1-3">
@@ -342,17 +398,17 @@ supportsCssVars() || alert("Please view this demo in a modern browser that suppo
                             <h3>
                                   Detail shots of what I designed:</h3>
 
-                                  <p data-scroll="" data-scroll-speed="1">Accelerator: Send Images to apps</p>
+                                  <p data-scroll="">Accelerator: Send Images to apps</p>
 
                                    <div class="img-wrapper">
-                                        <img data-scroll="" data-scroll-speed="1" class="content__body-graphic-2a" src="/addtoppt.c506eb6f.svg">
+                                        <img data-scroll="" class="content__body-graphic-2a" src="/addtoppt.c506eb6f.svg">
                                     </div>
                                     <div class="img-title">
-                                        <p data-scroll="" data-scroll-speed="1">
+                                        <p data-scroll="">
                                         In-Context App Selectors</p>
                                       </div>
                                      <div class="img-wrapper">
-                                          <img data-scroll="" data-scroll-speed="1" class="content__body-graphic-2a" src="/pptcontext-1.93bde28a.svg">
+                                          <img data-scroll="" class="content__body-graphic-2a" src="/pptcontext-1.93bde28a.svg">
                                       </div>
                                       <div class="img-title">
                                         <p data-scroll="" data-scroll-speed="1">
@@ -867,14 +923,16 @@ supportsCssVars() || alert("Please view this demo in a modern browser that suppo
 
      </div> <!-- End Inner -->
 
-   </section></article>
+     </section></div><!-- End Container --> 
+
+   </article>
 
  
 
 </main>
 
 
-</div><!-- End Container --> 
+
 
 
 <!-- <svg class="cursor" width="30" height="30" viewBox="0 0 30 30">
