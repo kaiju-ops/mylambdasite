@@ -28,7 +28,7 @@ export default class Cursor {
             tx: {previous: 0, current: 0, amt: 0.2},
             ty: {previous: 0, current: 0, amt: 0.2},
             scale: {previous: 1, current: 1, amt: 0.15},
-            //opacity: {previous: 1, current: 1, amt: 0.1}
+            opacity: {previous: 1, current: 1, amt: 0.1}
         };
 
         this.onMouseMoveEv = () => {
