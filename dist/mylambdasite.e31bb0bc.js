@@ -9952,7 +9952,13 @@ function _arrayWithoutHoles(arr) { if (Array.isArray(arr)) return _arrayLikeToAr
 function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len = arr.length; for (var i = 0, arr2 = new Array(len); i < len; i++) { arr2[i] = arr[i]; } return arr2; }
 
 // // Import Renderers
-// import CustomRenderer from './js/custom-renderer.js';
+// Calculate 1vh value in pixels
+// based on window inner height
+var vh = window.innerHeight * 0.01; // Set the CSS variable to the root element
+// Which is equal to 1vh
+
+document.documentElement.style.setProperty('--vh', vh + 'px'); // import CustomRenderer from './js/custom-renderer.js';
+
 var tl = _gsap.gsap.timeline();
 
 tl.from(".animate-this", {
@@ -10067,7 +10073,7 @@ var parent = module.bundle.parent;
 if ((!parent || !parent.isParcelRequire) && typeof WebSocket !== 'undefined') {
   var hostname = "" || location.hostname;
   var protocol = location.protocol === 'https:' ? 'wss' : 'ws';
-  var ws = new WebSocket(protocol + '://' + hostname + ':' + "49926" + '/');
+  var ws = new WebSocket(protocol + '://' + hostname + ':' + "56480" + '/');
 
   ws.onmessage = function (event) {
     checkedAssets = {};

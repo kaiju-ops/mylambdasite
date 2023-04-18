@@ -6,6 +6,14 @@ import Highway from '@dogstudio/highway';
 import Fade from './js/fade';
 // // Import Renderers
 
+// Calculate 1vh value in pixels
+// based on window inner height
+var vh = window.innerHeight * 0.01;
+
+// Set the CSS variable to the root element
+// Which is equal to 1vh
+document.documentElement.style.setProperty('--vh', vh + 'px');
+
 // import CustomRenderer from './js/custom-renderer.js';
 var tl = gsap.timeline();
 tl.from(".animate-this", { 
@@ -22,6 +30,8 @@ const cursor = new Cursor(document.querySelector('.cursor'));
 
 // all images
 const images = [...document.querySelectorAll('.content__img, images, img')];
+
+
 
 
 // initialize Locomotive Scroll
