@@ -312,6 +312,7 @@ blockquote p {
   width: 100%;
   height: 100%;
   background: #333;
+  z-index: 1000;
 }
 
 .js .loading::after {
@@ -1373,6 +1374,9 @@ overflow:hidden;
 
 .list{
   display: grid;
+  align-items: flex-start;
+  justify-content: start;
+  align-self: flex-start;
   flex-wrap: wrap;
   grid-row-gap:1em;
   row-grap:1em;
@@ -1380,13 +1384,22 @@ overflow:hidden;
   list-style-type:square;
   padding:0;
 }
-.list-items{
+
+.list-item{
   display: list-item;
+  align-self: flex-start;
     /* display: inline-block; */
   font-size: var(--font-size);
   list-style: square;
   font-family: 'pangramregular';
 }
+
+.list-title{
+  font-family:'pangrambold';
+  font-size: xx-large;
+}
+
+
 
 
 .content__body__grid{
@@ -1527,6 +1540,10 @@ overflow:hidden;
   background-color: #F3F8FF;
 }
 
+.white{
+background-color: white;
+}
+
 .content__body__grid{
 
     display: grid;
@@ -1556,11 +1573,24 @@ overflow:hidden;
 
     display: grid;
     grid-template-columns: 40% 50%;
+    grid-row-gap:4em;
     justify-content: center;
     align-content:center;
     align-items: center;
     background: white;
     height:150vh;
+    overflow:hidden;
+  }
+
+  .content__grid_large{
+
+    display: grid;
+    grid-template-columns: 40% 50%;
+    grid-row-gap:4em;
+    padding-bottom:4em;
+    justify-content: center;
+    align-content:center;
+    align-items: start;
     overflow:hidden;
   }
 
@@ -1636,6 +1666,10 @@ h1{
  font-size: clamp(var(--font-size-title-min),var(--font-size-title),var(--font-size-title-max));
  text-transform: var(--text-transform-title);
  color:#2D476D;
+}
+
+.pd-tp-large{
+  padding-top:2em;
 }
 
 
