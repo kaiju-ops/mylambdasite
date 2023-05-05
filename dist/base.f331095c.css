@@ -693,7 +693,7 @@ cite {
   display: grid;
   grid-template-columns: 30% 60%;
   height: 100vh;
-  background:#2A2A2A;
+  background:#101028;
   align-content: center;
   justify-content: center;
   overflow: hidden;
@@ -740,7 +740,7 @@ cite {
 }
 
 .section-project{
-  background-color:#3B3B3B;
+  background-color:#232339;
   padding-top:6em;
   padding-bottom:6em;
 }
@@ -779,7 +779,7 @@ cite {
 .project-preview{
   display: grid;
   align-content: space-between;
-  background-color: #4A4A4A;
+  background-color: #2E2E48;
   color: #fff;
   padding: 30px;
   max-width: 250px;
