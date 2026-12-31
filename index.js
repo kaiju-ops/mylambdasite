@@ -26,7 +26,15 @@ tl.from(".animate-this", {
     });
 
   // Initialize custom cursor
-const cursor = new Cursor(document.querySelector('.cursor'));
+const cursorEl = document.querySelector('.cursor');
+const cursor = cursorEl ? new Cursor(cursorEl) : null;
+const bindCursor = () => {
+    if (!cursor) return;
+    document.querySelectorAll('a').forEach(link => {
+        link.addEventListener('mouseenter', () => cursor.enter());
+        link.addEventListener('mouseleave', () => cursor.leave());
+    });
+};
 
 // all images
 const images = [...document.querySelectorAll('.content__img, images, img')];
@@ -35,13 +43,14 @@ const images = [...document.querySelectorAll('.content__img, images, img')];
 
 
 // initialize Locomotive Scroll
-const lscroll = new LocomotiveScroll({
-    el: document.querySelector('[data-scroll-container]'),
+const createScroll = (el) => new LocomotiveScroll({
+    el,
     smooth: true,
     smartphone: {smooth: true},
     tablet: {smooth: true},
     reloadOnContextChange: true,
 });
+let lscroll = createScroll(document.querySelector('[data-scroll-container]') || document.querySelector('[data-router-view]'));
 
 
 // Call Highway.Core once.
@@ -63,36 +72,18 @@ H.on('NAVIGATE_IN', ({ to, trigger, location }) => {
 
 // Listen the `NAVIGATE_END` event
 // This event is sent everytime the `done()` method is called in the `in()` method of a transition
-H.on('NAVIGATE_END', ({ to, from, trigger, location }) => {
-  // Initialize custom cursor
-const cursor = new Cursor(document.querySelector('.cursor'));
-    // keep track of the previous and current scroll values
-    let scroll = {cache: 0, current: 0};
-
-    [...document.querySelectorAll('a')].forEach(link => {
-        link.addEventListener('mouseenter', () => cursor.enter());
-        link.addEventListener('mouseleave', () => cursor.leave());
-    });
-
-lscroll.update();
-lscroll.scrollTo(0, 0);
-
+H.on('NAVIGATE_END', ({ to }) => {
+    // The old page is gone, so rebuild smooth scrolling on the new one
+    lscroll.destroy();
+    lscroll = createScroll(document.querySelector('[data-scroll-container]') || to.view);
+    bindCursor();
+    preloadImages().then(() => lscroll.update());
 });
-
 
   // Preload images and fonts
 Promise.all([preloadImages(), preloadFonts('api4rrx')]).then(() => {
     // Remove loader (loading class)
     document.body.classList.remove('loading');
-    // keep track of the previous and current scroll values
-    let scroll = {cache: 0, current: 0};
-
-    [...document.querySelectorAll('a')].forEach(link => {
-        link.addEventListener('mouseenter', () => cursor.enter());
-        link.addEventListener('mouseleave', () => cursor.leave());
-    });
-
-
+    bindCursor();
+    lscroll.update();
 });
-
-

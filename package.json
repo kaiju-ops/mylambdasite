@@ -7,7 +7,7 @@
   "scripts": {
     "prestart": "npm install",
     "dev": "index.html",
-    "build": "npm build",
+    "build": "rm -rf dist && mkdir dist && cp -r *.html assets img video webfonts dist/ && npx --package=esbuild-wasm@0.14.54 esbuild index.js --bundle --minify --outfile=dist/index.js",
     "start": "index.js"
   },
   "keywords": [],
