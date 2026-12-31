@@ -2241,3 +2241,15 @@ cite { font-size: clamp(1.1rem, 3vw, 2.5rem); }
 /* Keep project titles inside the card's text column */
 .project-preview { min-width: 0; }
 .project .project-preview h2 { font-size: clamp(1.1rem, 1.6vw, 1.25rem); line-height: 1.25; overflow-wrap: break-word; }
+
+/* Accelerators opening video: break out of the narrow text column on larger screens */
+@media (min-width: 1100px) {
+  #videoBG {
+    --w: min(75vw, 1920px, 145vh);
+    display: block;
+    height: auto;
+    width: var(--w) !important;
+    max-width: none !important;
+    margin-inline: calc((100% - var(--w)) / 2) !important;
+  }
+}
