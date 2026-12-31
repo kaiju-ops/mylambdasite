@@ -2237,3 +2237,7 @@ cite { font-size: clamp(1.1rem, 3vw, 2.5rem); }
   .nav__link { padding: 0 5px; }
 }
 @media (min-width: 2200px) { :root { font-size: 19px; } }
+
+/* Keep project titles inside the card's text column */
+.project-preview { min-width: 0; }
+.project .project-preview h2 { font-size: clamp(1.1rem, 1.6vw, 1.25rem); line-height: 1.25; overflow-wrap: break-word; }
