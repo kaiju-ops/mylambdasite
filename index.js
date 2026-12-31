@@ -4,6 +4,7 @@ import { gsap } from "gsap";
 import LocomotiveScroll from 'locomotive-scroll';
 import Highway from '@dogstudio/highway';
 import Fade from './js/fade';
+import horizontalProjects from './js/projects';
 // // Import Renderers
 
 // Calculate 1vh value in pixels
@@ -51,6 +52,7 @@ const createScroll = (el) => new LocomotiveScroll({
     reloadOnContextChange: true,
 });
 let lscroll = createScroll(document.querySelector('[data-scroll-container]') || document.querySelector('[data-router-view]'));
+let stopProjects = horizontalProjects(document, lscroll);
 
 
 // Call Highway.Core once.
@@ -74,9 +76,11 @@ H.on('NAVIGATE_IN', ({ to, trigger, location }) => {
 // This event is sent everytime the `done()` method is called in the `in()` method of a transition
 H.on('NAVIGATE_END', ({ to }) => {
     // The old page is gone, so rebuild smooth scrolling on the new one
+    stopProjects();
     lscroll.destroy();
     lscroll = createScroll(document.querySelector('[data-scroll-container]') || to.view);
     bindCursor();
+    stopProjects = horizontalProjects(to.view, lscroll);
     preloadImages().then(() => lscroll.update());
 });
 
