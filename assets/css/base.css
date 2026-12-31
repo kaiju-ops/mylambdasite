@@ -42,7 +42,7 @@ body {
     --color-link: #4A4A4A;
     --color-link-hover: #9AD197;
     --color-title: #333;
-    --color-footer-bg:#141920;
+    --color-footer-bg:#00BF93;
  /* --font-title: ambroise-firmin-std, serif;*/
   --font-family: "pangramregular";
   --font-size:1.5rem;
@@ -64,7 +64,7 @@ body {
   --font-title: pangramblack, serif;
   -webkit-font-smoothing: antialiased;
   --cursor-stroke: none;
-    --cursor-fill: #aaae33;
+    --cursor-fill: #00BF93;
     --cursor-stroke-width: 1px;
   transform: translate3d(0,0,0);
   -webkit-transition:all .5s ease-in-out;
@@ -188,7 +188,7 @@ margin-right: auto;
 }
 
 .nav__links, li, a:hover {
-  color: #5f6b12;
+  color: #0088a9;
 }*/
 
 .contact {
@@ -247,7 +247,7 @@ margin-right: auto;
 }
 
 .logo-span:hover{
- color: #d5e95e;
+ color: #00BF93;
 }
 
 .logo-span{
@@ -342,14 +342,14 @@ blockquote p {
     padding-left: 0;
     padding-right: 0;
     padding-top: 0;
-    background-color: #d5e95e;
+    background-color: #00BF93;
     width: 0%;
     height: 100%;
     z-index: 10;
 }
 
 .loading-screen:nth-child(1) {
-    background-color: #89c3b6;
+    background-color: #6CFFDD;
 }
 .loading-screen:nth-child(2) {
     background-color: #333;
@@ -393,7 +393,7 @@ blockquote p {
 
 .st0{
   fill:none;
-  stroke:#d5e95e;
+  stroke:#26B088;
   stroke-width:5;
   stroke-miterLimit:10;
 }
@@ -427,7 +427,7 @@ blockquote p {
   flex-direction: column;
 }
 .from-left span {
-  background: #d5e95e;
+  background: #4f5bff;
   height: 100%;
   width: 0%;
 }*/
@@ -505,7 +505,7 @@ video{
   align-items: center;
   border-radius: 64px;
   background:none;
-  border: 2px #d5e95e solid;
+  border: 2px #26b088 solid;
   color: #FFFFFF;
   text-align: center;
   font-size: 14px;
@@ -538,7 +538,7 @@ video{
 }
 
 .button:hover{
-  background-color: #d5e95e;
+  background-color: #26b088;
 }
 
 
@@ -635,7 +635,7 @@ h3, h4, h5, h6{
 }
 
 .section-item strong{
-  color:#5f6b12;
+  color:#00BF93;
 }
 
 .section-item p{
@@ -647,7 +647,7 @@ h3, h4, h5, h6{
 
 .section-bold{
   display: flex;
-  color: #d5e95e;
+  color: #00BF93;
 }
 
 .section-0-title{
@@ -693,7 +693,7 @@ cite {
   display: grid;
   grid-template-columns: 30% 60%;
   height: 100vh;
-  background:#141920;
+  background:#101028;
   align-content: center;
   justify-content: center;
   overflow: hidden;
@@ -740,7 +740,7 @@ cite {
 }
 
 .section-project{
-  background-color:#141920;
+  background-color:#232339;
   padding-top:6em;
   padding-bottom:6em;
 }
@@ -779,7 +779,7 @@ cite {
 .project-preview{
   display: grid;
   align-content: space-between;
-  background-color: #282f38;
+  background-color: #2E2E48;
   color: #fff;
   padding: 30px;
   max-width: 250px;
@@ -846,7 +846,7 @@ overflow:hidden;
 .section-2{
   display: flex;
   flex-wrap: nowrap;
-  background-color:#141920;
+  background-color:#11D8AA;
   flex-direction: row;
   align-content: center;
   justify-content: center;
@@ -960,7 +960,7 @@ overflow:hidden;
   transform: translate(-50%, -50%);
   width: 80px;
   height: 80px;
-  background-color: #d5e95e;
+  background-color: #58ea00;
   color: #fff;
   border-radius: 50%;
   text-align: center;
@@ -972,7 +972,7 @@ overflow:hidden;
 .pulse .before,
 .pulse .after {
   position: absolute;
-  border: 1px solid #d5e95e;
+  border: 1px solid #58ea00;
   left: -20px;
   right: -20px;
   top: -20px;
@@ -1068,7 +1068,7 @@ overflow:hidden;
   height:40vh;
   display: flex;
   align-items: center;
-  background-color:#141920;
+  background-color:#00BF93;
 }
 
 .content__subtitle{
@@ -1501,11 +1501,11 @@ overflow:hidden;
   font-size: large;
 }
 .content__body-para h1{
-  color: #141920;
+  color: #2D476D;
 }
 
 .feedback{
-  background-color: #eef0f4;
+  background-color: #F3F8FF;
 }
 
 .white{
@@ -1603,7 +1603,7 @@ background-color: white;
   }
 
   .content__grid h3{
-    color: #5f6b12;
+    color: #77B0FF;
   }
 
   .box{
@@ -1632,7 +1632,7 @@ background-color: white;
 
   h3{
 
-    color: #5f6b12;
+    color: #77B0FF;
   }
 
 
@@ -1641,7 +1641,7 @@ h1{
  font-size: var(--font-size-title);
  font-size: clamp(var(--font-size-title-min),var(--font-size-title),var(--font-size-title-max));
  text-transform: var(--text-transform-title);
- color:#141920;
+ color:#2D476D;
 }
 
 .pd-tp-large{
