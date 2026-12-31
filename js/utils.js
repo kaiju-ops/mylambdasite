@@ -32,7 +32,9 @@ const preloadFonts = (id) => {
             typekit: {
                 id: id
             },
-            active: resolve
+            active: resolve,
+            // don't leave the loader up if the fonts fail
+            inactive: resolve
         });
     });
 };

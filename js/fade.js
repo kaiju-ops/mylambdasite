@@ -1,10 +1,5 @@
 import Highway from '@dogstudio/highway';
-import {TimelineMax} from 'gsap';
-import { gsap } from "gsap";
-
-// GSAP Library
-import Tween from 'gsap';
-
+import { gsap } from 'gsap';
 // Fade
 class Fade extends Highway.Transition {
 
@@ -17,9 +12,7 @@ class Fade extends Highway.Transition {
     // Remove Old View
     from.remove();
 
-    new TimelineMax({onComplete:done}).to(from,1,{opacity:0})
-    .fromTo(to, 1,{opacity:0},{opacity:1})
-
+    gsap.fromTo(to, {opacity: 0}, {opacity: 1, duration: 1, onComplete: done});
     var tl = gsap.timeline();
      tl.from(".logo", { 
       duration:2, 
@@ -55,9 +48,7 @@ class Fade extends Highway.Transition {
   out({ from, done }) {
     
   
-  new TimelineMax({onComplete:done})
-  .to(from,1,{opacity:0})
-
+  gsap.to(from, {opacity: 0, duration: 1, onComplete: done});
   var tl = gsap.timeline();
   tl.to(".loading-screen", {
         duration:1.4,
@@ -83,23 +74,23 @@ class Fade extends Highway.Transition {
         },
         delay:0.2
     });
-    tl.set(".loading-screen", { left: "-100%", ease: "expo.inOut", delay:"0.1"}, "-=0.1");
-    var tl = gsap.timeline();
-      tl.to(".loader", {
+    tl.set(".loading-screen", { left: "-100%" }, "+=0");
+    const loaderTl = gsap.timeline();
+      loaderTl.to(".loader", {
         duration:1,
         opacity:1,
         y:0,
         ease: "expo.inOut",
         delay:1
     });
-    tl.to(".loader", {
+    loaderTl.to(".loader", {
         duration: 1,
         opacity:0,
         y:-50,
         ease: "expo.inOut",
         delay:0.2
     });
-    tl.set(".loader", {y:"-50", opacity: "0", ease: "Expo.easeIn"}, "+=1");
+    loaderTl.set(".loader", {y: -50, opacity: 0}, "+=1");
 
 
 
