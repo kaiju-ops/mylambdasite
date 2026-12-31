@@ -2241,3 +2241,116 @@ cite { font-size: clamp(1.1rem, 3vw, 2.5rem); }
 /* Keep project titles inside the card's text column */
 .project-preview { min-width: 0; }
 .project .project-preview h2 { font-size: clamp(1.1rem, 1.6vw, 1.25rem); line-height: 1.25; overflow-wrap: break-word; }
+
+/* Accelerators opening video: break out of the narrow text column on larger screens */
+@media (min-width: 1100px) {
+  #videoBG {
+    --w: min(75vw, 1920px, 145vh);
+    display: block;
+    height: auto;
+    width: var(--w) !important;
+    max-width: none !important;
+    margin-inline: calc((100% - var(--w)) / 2) !important;
+  }
+}
+
+/* Accelerators framework videos: trim the blank margin recorded around each menu */
+.video__cover video:has(source[src$="Dynamic.mp4"]) { object-view-box: inset(22.8% 15.7% 17.4% 36%); }
+.video__cover video:has(source[src$="OOUI.mp4"]) { object-view-box: inset(26.3% 25.2% 13.9% 26.5%); }
+@media (min-width: 1100px) {
+  .content__grid_a:has(#context-menu) {
+    grid-template-columns: minmax(0, min(55vw, 1100px, 120vh)) minmax(0, 640px);
+    justify-content: center;
+    align-items: center;
+    column-gap: 2rem;
+  }
+  .content__grid_a .video__cover #context-menu {
+    display: block; width: 100% !important; height: auto; max-width: none !important; margin: 0 !important;
+  }
+}
+
+/* White Grapez case study */
+.wg-hero { display: grid; grid-template-columns: repeat(3, 1fr); }
+.wg-hero img, .wg-grid img { display: block; width: 100%; height: auto; }
+.wg-meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 3rem; padding: 2rem 1.5rem 4rem; font-family: "pangramregular"; text-align: center; }
+.wg-meta p { margin: 0; }
+.wg-overview { box-sizing: border-box; padding: clamp(4rem, 9vw, 10rem) max(1.5rem, calc((100vw - 1100px) / 2)); background: #557500; color: #fff; }
+.wg-overview h3, .wg-feature h3 { margin: 0 0 1rem; font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase; color: inherit !important; }
+.wg-overview p { margin: 0; font-family: "pangramregular"; font-size: clamp(1.4rem, 2.4vw, 2.6rem); line-height: 1.4; }
+.wg-feature { display: grid; grid-template-columns: minmax(0, min(50vh, 760px)) minmax(0, 560px); justify-content: center; align-items: center; gap: clamp(2rem, 6vw, 8rem); box-sizing: border-box; padding: 6rem 1.5rem; }
+.wg-feature video { display: block; width: 100% !important; aspect-ratio: 9 / 16; }
+.wg-feature p { font-family: "pangramregular"; font-size: clamp(1.1rem, 1.2vw, 1.5rem); line-height: 1.6; }
+.wg-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; box-sizing: border-box; padding: 0 0.75rem 0.75rem; }
+.wg-grid img { border-radius: 12px; }
+/* same green as the loop backgrounds, so the renders float on the page */
+.wg-loops { display: grid; grid-template-columns: repeat(3, 1fr); background: #b3e03b; }
+.wg-loops video { display: block; width: min(100%, 52vh) !important; aspect-ratio: 9 / 16; }
+.wg-grid { padding-inline: max(0.75rem, calc((100vw - 1800px) / 2)); }
+@media (min-width: 801px) { .wg-hero img { height: 100vh; object-fit: cover; max-width: none; } }
+@media (max-width: 800px) {
+  .wg-hero { grid-template-columns: 1fr; }
+  .wg-hero img:not(:first-child) { display: none; }
+  .wg-feature { grid-template-columns: minmax(0, 1fr); justify-items: center; padding: 4rem 1.5rem; }
+  .wg-grid { grid-template-columns: repeat(2, 1fr); }
+  .wg-loops { grid-template-columns: 1fr; }
+  .wg-loops video { width: 100% !important; }
+}
+
+/* Four case studies: let the menu drop under the name on narrow screens */
+@media (max-width: 700px) {
+  .header-wrapper { flex-wrap: wrap; justify-content: center; height: auto; min-height: 70px; padding-block: 8px; row-gap: 4px; }
+  .header-wrapper .logo { width: 100%; margin: 0; text-align: center; }
+  .header-wrapper .nav__links { display: flex; flex-wrap: wrap; justify-content: center; white-space: normal; margin: 0; padding: 0; row-gap: 4px; }
+  .header-wrapper .nav__links li { padding: 0 8px; white-space: nowrap; }
+}
+
+/* White Grapez: title breathing room */
+.wg-intro { padding: clamp(5rem, 11vw, 13rem) 0 clamp(5rem, 10vw, 12rem); }
+.wg-intro .content__title { margin: 0; line-height: 1.05; }
+.wg-intro .wg-meta { padding: clamp(2rem, 4vw, 4rem) 1.5rem 0; }
+
+/* White Grapez: three large grape clusters, bleeding off the page edges */
+.wg-par { position: absolute; z-index: 3; display: block; pointer-events: none; }
+.wg-par img { display: block; width: 100%; height: auto; max-width: none; filter: drop-shadow(0 32px 40px rgba(40, 60, 0, 0.25)); animation: wg-sway 11s ease-in-out infinite alternate; }
+.wg-overview h3, .wg-overview p, .wg-feature > div { position: relative; z-index: 4; }
+.wg-p1 { width: clamp(150px, 20vw, 520px); left: -9vw; top: -4%; }
+.wg-p3 { width: clamp(280px, 40vw, 1100px); right: -23vw; top: 42%; }
+.wg-p3 img { transform: scaleX(-1); animation: none; }
+.wg-p6 { width: clamp(300px, 48vw, 1300px); left: -29vw; bottom: -16%; }
+.wg-p6 img { filter: blur(8px); animation-delay: -5s; }
+@keyframes wg-sway { from { transform: rotate(-4deg) translateY(-6px); } to { transform: rotate(5deg) translateY(8px); } }
+@media (max-width: 800px) {
+  .wg-p1 { width: 36vw; left: -17vw; top: -2%; }
+  .wg-p6 { width: 70vw; left: -46vw; bottom: -6%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wg-par { transform: none !important; }
+  .wg-par img { animation: none; }
+}
+@media (max-width: 700px) {
+  .header-wrapper { background: rgba(244, 244, 244, 0.92); }
+}
+@media (max-width: 800px) {
+  .wg-overview { padding-bottom: 8rem; }
+  .wg-p3 { width: 62vw; right: -42vw; top: auto; bottom: -14%; }
+}
+
+/* White Grapez: open stage where the pack and device float */
+.wg-float { display: flex; justify-content: center; align-items: center; gap: clamp(1rem, 10vw, 14rem); box-sizing: border-box; padding: clamp(5rem, 10vw, 12rem) 1.5rem; }
+.wg-item { display: block; }
+.wg-item img { display: block; height: auto; max-width: none; filter: drop-shadow(0 40px 45px rgba(40, 60, 0, 0.22)); animation: wg-float 8s ease-in-out infinite alternate; }
+.wg-pack img { width: min(38vw, 44vh, 630px); }
+.wg-device { margin-top: 18vh; }
+.wg-device img { width: min(28vw, 32vh, 452px); animation-delay: -4s; }
+@keyframes wg-float { from { transform: rotate(-7deg) translateY(-12px); } to { transform: rotate(-2deg) translateY(14px); } }
+.wg-device img { animation-name: wg-float-right; }
+@keyframes wg-float-right { from { transform: rotate(10deg) translateY(12px); } to { transform: rotate(4deg) translateY(-14px); } }
+@media (max-width: 800px) {
+  .wg-pack img { width: 52vw; }
+  .wg-device img { width: 36vw; }
+  .wg-device { margin-top: 8rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wg-item { transform: none !important; }
+  .wg-item img { animation: none; }
+}
